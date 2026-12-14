@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-4">
+
+    <h1 class="text-center text-primary mb-4">
+        Edit Student
+    </h1>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-primary text-white">
+            Update Student Details
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST" novalidate>
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Name:</label>
+                    {{ form.name }}
+                    {{ form.name.errors }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Age:</label>
+                    {{ form.age }}
+                    {{ form.age.errors }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Teacher:</label>
+                    {{ form.teacher }}
+                    {{ form.teacher.errors }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Courses:</label>
+
+                    <div class="dropdown">
+                        <button
+                            class="btn btn-outline-secondary dropdown-toggle"
+                            type="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Select Courses
+                        </button>
+
+                        <div class="dropdown-menu p-3" style="min-width: 250px;">
+
+                            {% for checkbox in form.courses %}
+                                <div class="form-check mb-2">
+                                    {{ checkbox.tag }}
+
+                                    <label class="form-check-label">
+                                        {{ checkbox.choice_label }}
+                                    </label>
+                                </div>
+                            {% empty %}
+                                <p class="text-muted mb-0">
+                                    No courses available.
+                                </p>
+                            {% endfor %}
+
+                        </div>
+                    </div>
+
+                    {{ form.courses.errors }}
+                </div>
+
+                {{ form.non_field_errors }}
+
+                <button type="submit" class="btn btn-primary">
+                    Update Student
+                </button>
+
+                <a href="{% url 'home' %}" class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

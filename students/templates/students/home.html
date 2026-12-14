@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-4">
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success" role="alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <h1 class="text-center text-primary mt-4 mb-4">
+        Student Management System
+    </h1>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            Add New Student
+        </div>
+
+        <div class="card-body">
+
+            <p>{{ error }}</p>
+
+            <form method="POST" novalidate>
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Name:</label>
+                    {{ form.name }}
+                    {{ form.name.errors }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Age:</label>
+                    {{ form.age }}
+                    {{ form.age.errors }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Teacher:</label>
+                    {{ form.teacher }}
+                    {{ form.teacher.errors }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Courses:</label>
+
+                    <div class="dropdown">
+                        <button
+                            class="btn btn-outline-secondary dropdown-toggle"
+                            type="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Select Courses
+                        </button>
+
+                        <div class="dropdown-menu p-3" style="min-width: 250px;">
+                            {% for checkbox in form.courses %}
+                                <div class="form-check mb-2">
+                                    {{ checkbox.tag }}
+                                    <label class="form-check-label">
+                                        {{ checkbox.choice_label }}
+                                    </label>
+                                </div>
+                            {% empty %}
+                                <p class="text-muted mb-0">
+                                    No courses available.
+                                </p>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    {{ form.courses.errors }}
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Add Student
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- Search -->
+    <form method="GET" class="mb-3">
+        <div class="input-group">
+
+            <input
+                type="text"
+                name="search"
+                class="form-control"
+                placeholder="Search by student name or course..."
+                value="{{ request.GET.search }}"
+            >
+
+            <button type="submit" class="btn btn-primary">
+                Search
+            </button>
+
+            <a href="{% url 'home' %}" class="btn btn-secondary">
+                Clear
+            </a>
+
+        </div>
+    </form>
+
+    <h2 class="mt-4 mb-3">All Students</h2>
+
+    <!-- Student Table -->
+    <table class="table table-striped table-hover table-bordered align-middle">
+
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Teacher</th>
+                <th>Courses</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for student in students %}
+                <tr>
+                    <td>{{ student.id }}</td>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.age }}</td>
+
+                    <td>
+                        {% if student.teacher %}
+                            {{ student.teacher.name }}
+                        {% else %}
+                            Not assigned
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% for course in student.courses.all %}
+                            <span class="badge bg-info text-dark">
+                                {{ course.name }}
+                            </span>
+                        {% empty %}
+                            No courses assigned
+                        {% endfor %}
+                    </td>
+
+                    <td>
+                        <a href="{% url 'edit_student' student.id %}"
+                           class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <a href="{% url 'delete_student' student.id %}"
+                           class="btn btn-danger btn-sm">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+
+            {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center">
+                        No students found.
+                    </td>
+                </tr>
+            {% endfor %}
+
+        </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <div class="d-flex justify-content-center align-items-center gap-3 mt-4">
+
+        {% if students.has_previous %}
+            <a href="?page={{ students.previous_page_number }}&search={{ request.GET.search }}"
+               class="btn btn-primary">
+                Previous
+            </a>
+        {% endif %}
+
+        <span>
+            Page {{ students.number }} of {{ students.paginator.num_pages }}
+        </span>
+
+        {% if students.has_next %}
+            <a href="?page={{ students.next_page_number }}&search={{ request.GET.search }}"
+               class="btn btn-primary">
+                Next
+            </a>
+        {% endif %}
+
+    </div>
+
+    <p>{{ message }}</p>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
