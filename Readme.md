@@ -77,3 +77,57 @@ Run the automated tests using:
 - Environment variables are stored in `.env`.
 - Secret keys and database credentials should not be committed to GitHub.
 - The `.env` file is excluded through `.gitignore`.
+
+
+## Screenshots
+
+### Student Management
+
+**Student List**
+
+![Student List](screenshots/student-list.png)
+
+**Registration Form**
+
+![Registration Form](screenshots/registration.png)
+
+**Edit Student**
+
+![Edit Student](screenshots/edit-student.png)
+
+**Delete Student**
+
+![Delete Student](screenshots/delete-student.png)
+
+**Search and Pagination**
+
+![ Search](screenshots/search.png)
+
+![ Pagination](screenshots/pagination.png)
+
+### REST API – Postman
+
+**GET Request**
+
+![GET API](screenshots/api-get.png)
+
+**POST Request**
+
+![POST API](screenshots/api-post.png)
+
+**PUT Request**
+
+![PUT API](screenshots/api-put.png)
+
+**PATCH Request**
+
+![PATCH API](screenshots/api-patch.png)
+
+**DELETE Request**
+
+![DELETE API](screenshots/api-delete.png)
+
+**Validation Error**
+
+![Validation Error](screenshots/api-validation-error.png)
+

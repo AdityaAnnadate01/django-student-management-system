@@ -123,6 +123,7 @@
 
         <thead class="table-dark">
             <tr>
+                <th>Sr. No.</th>
                 <th>ID</th>
                 <th>Name</th>
                 <th>Age</th>
@@ -136,6 +137,7 @@
 
             {% for student in students %}
                 <tr>
+                    <td>{{ forloop.counter }}</td>
                     <td>{{ student.id }}</td>
                     <td>{{ student.name }}</td>
                     <td>{{ student.age }}</td>
@@ -173,7 +175,7 @@
 
             {% empty %}
                 <tr>
-                    <td colspan="6" class="text-center">
+                    <td colspan="7" class="text-center">
                         No students found.
                     </td>
                 </tr>
